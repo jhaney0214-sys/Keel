@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><title>What-if: Grow auto lending 10% a year, funded by a $50M FHLB advance</title>
+<style>
+:root{color-scheme:light;--surface:#fcfcfb;--panel:#f3f3f0;--ink:#0b0b0b;--ink-2:#52514e;--ink-3:#77766f;
+--rule:#e2e1dc;--accent:#2a78d6;--series-1:#2a78d6;--neg:#e34948;--good:#0ca30c;--warning:#fab219;--critical:#d03b3b;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--surface:#1a1a19;--panel:#252523;
+--ink:#f4f4f1;--ink-2:#c3c2b7;--ink-3:#9a998f;--rule:#3a3a37;--accent:#3987e5;--series-1:#3987e5;--neg:#e66767;}}
+:root[data-theme="dark"]{color-scheme:dark;--surface:#1a1a19;--panel:#252523;--ink:#f4f4f1;--ink-2:#c3c2b7;
+--ink-3:#9a998f;--rule:#3a3a37;--accent:#3987e5;--series-1:#3987e5;--neg:#e66767;}
+*{box-sizing:border-box} html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--ink);font:15px/1.55 -apple-system,"Segoe UI",Inter,Roboto,sans-serif}
+header.top .inner,main,nav .inner,footer{max-width:76rem;margin:0 auto;padding-left:1rem;padding-right:1rem}
+header.top{border-bottom:1px solid var(--rule)} header.top .inner{padding-top:1.6rem;padding-bottom:1rem}
+h1{font-size:1.75rem;line-height:1.2;margin:0 0 .3rem;letter-spacing:-.01em}
+.sub{color:var(--ink-2);margin:0 0 .3rem;font-size:.92rem}
+nav{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--rule)}
+nav .inner{display:flex;gap:1.1rem;overflow-x:auto;white-space:nowrap;padding-top:.55rem;padding-bottom:.55rem;font-size:.88rem}
+nav a{color:var(--ink-2);text-decoration:none} nav a:hover{color:var(--accent)}
+main{padding-top:.4rem;padding-bottom:3rem} section,h3[id]{scroll-margin-top:3.2rem}
+h2{font-size:1.3rem;margin:2.4rem 0 .9rem;padding-bottom:.45rem;border-bottom:1px solid var(--rule)}
+h3{font-size:1rem;margin:1.8rem 0 .5rem}
+p{margin:0 0 .75rem;max-width:64rem} .muted{color:var(--ink-2);font-size:.86rem} a{color:var(--accent)}
+.findings{display:grid;gap:.5rem;margin:.4rem 0 1.2rem;padding:0;list-style:none}
+.findings li{display:grid;grid-template-columns:8.5rem 1fr;gap:1rem;padding:.55rem .85rem;background:var(--panel);border-radius:4px}
+.findings b{color:var(--ink-2);font-weight:600;font-size:.86rem;padding-top:.1rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.8rem;margin:1rem 0 1.2rem}
+.tile{border:1px solid var(--rule);border-radius:4px;padding:.8rem .95rem}
+.tile .v{display:block;font-size:1.55rem;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.tile .l{display:block;color:var(--ink-2);font-size:.83rem;margin:.15rem 0 .4rem}
+.chip{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:600;padding:.08rem .5rem .08rem .2rem;
+border-radius:999px;border:1px solid var(--rule);color:var(--ink);white-space:nowrap}
+.chip i{font-style:normal;width:1rem;height:1rem;border-radius:50%;display:inline-grid;place-items:center;font-size:.62rem;color:#fff}
+.chip.good i{background:var(--good)} .chip.warning i{background:var(--warning);color:#0b0b0b} .chip.critical i{background:var(--critical)}
+.default{color:var(--ink-3);font-size:.78rem}
+.wrap{overflow-x:auto;margin:.4rem 0 1rem}
+table{border-collapse:collapse;font-size:.87rem}
+th{font-size:.74rem;color:var(--ink-2);text-align:left;font-weight:600;padding:.35rem .65rem;border-bottom:1px solid var(--ink);white-space:nowrap}
+td{padding:.32rem .65rem;border-bottom:1px solid var(--rule);white-space:nowrap}
+tr.total td{font-weight:600;border-top:1px solid var(--ink-2)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.pass{color:var(--good);font-weight:600} .fail{color:var(--critical);font-weight:600}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:1rem 2.2rem;margin:.6rem 0 .8rem}
+svg.chart{width:100%;height:auto;max-width:46rem;display:block;overflow:visible;margin:.4rem 0}
+.c-title{font-size:13px;font-weight:600;fill:var(--ink)}
+.c-label{font-size:11.5px;fill:var(--ink-2)} .c-value{font-size:11.5px;fill:var(--ink)}
+.c-tick{font-size:10.5px;fill:var(--ink-3)}
+.c-grid{stroke:var(--rule);stroke-width:1} .c-axis{stroke:var(--ink-2);stroke-width:1}
+.c-limit{stroke:var(--critical);stroke-width:1.5;stroke-dasharray:4 3}
+.c-pos{fill:var(--series-1)} .c-neg{fill:var(--neg)}
+.c-line{fill:none;stroke:var(--series-1);stroke-width:2}
+.c-dot{fill:var(--series-1);stroke:var(--surface);stroke-width:2}
+.c-hit{fill:transparent} .c-mark:hover .c-hit{fill:var(--panel)}
+.downloads{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;font-size:.88rem;margin:.5rem 0 0}
+footer{padding-top:1.2rem;padding-bottom:3rem;color:var(--ink-3);font-size:.8rem;border-top:1px solid var(--rule)}
+@media (max-width:40rem){.findings li{grid-template-columns:1fr;gap:.1rem} h1{font-size:1.4rem}}
+@media print{nav,.downloads{display:none} body{font-size:10pt;background:#fff;color:#000}
+h2{break-before:page;margin-top:0} #summary h2{break-before:auto}
+table,svg.chart,.tile,.findings li{break-inside:avoid} *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wrap{overflow:visible} a{color:inherit;text-decoration:none}}
+</style></head><body><style>.kd-bar{font:13px/1.4 -apple-system,'Segoe UI',Inter,Roboto,sans-serif;background:var(--panel,#f3f3f0);color:var(--ink-2,#52514e);border-bottom:1px solid var(--rule,#e2e1dc)}.kd-bar .in{max-width:76rem;margin:0 auto;padding:.45rem 1rem;display:flex;flex-wrap:wrap;gap:.3rem .9rem;align-items:center}.kd-bar a{color:var(--accent,#2a78d6);text-decoration:none}.kd-bar a[aria-current]{color:var(--ink,#0b0b0b);font-weight:600}.kd-bar .sw{display:flex;gap:.8rem}@media print{.kd-bar{display:none}}</style><div class='kd-bar' role='navigation' aria-label='Demo'><div class='in'><a href='../index.html'>Keel demo</a><span>Riverbend Federal Credit Union (synthetic): every figure invented</span><span class='sw'>Credit union: <a href='../index.html#small-cu'>Small</a><a href='../mid-cu/whatif-fhlb-for-auto-growth.html' aria-current='page'>Mid-size</a><a href='../large-cu/whatif-fhlb-for-auto-growth.html'>Large</a></span></div></div><header class='top'><div class='inner'><h1>What-if: Grow auto lending 10% a year, funded by a $50M FHLB advance</h1>
+<p class='sub'>The same model, measures and scenarios as the full report; only the changes below differ.</p>
+</div></header><main><h2>What changed</h2><ul><li>products.new_auto.growth set to 10</li><li>products.used_auto.growth set to 10</li><li>added New 3-year FHLB advance: liability 50,000,000 at 4.10%</li><li>FHLB unused borrowing capacity reduced by 50,000,000</li></ul><p><b>No limit changes status.</b></p><h2>Key measures ($000)</h2><div class='wrap'><table><thead><tr><th>Measure</th><th class='num'>Base</th><th class='num'>What-if</th><th class='num'>Change</th></tr></thead><tbody><tr><td>Year-one NII, base</td><td class='num'>21,464</td><td class='num'>21,176</td><td class='num'>-288</td></tr><tr><td>Year-two NII, base</td><td class='num'>22,673</td><td class='num'>22,348</td><td class='num'>-325</td></tr><tr><td>Year-one NII change at +300bp</td><td class='num'>2.65%</td><td class='num'>9.96%</td><td class='num'>+7.32 pts</td></tr><tr><td>Year-one NII change at -300bp</td><td class='num'>-8.09%</td><td class='num'>-15.28%</td><td class='num'>-7.19 pts</td></tr><tr><td>Year-one net income</td><td class='num'>5,051</td><td class='num'>4,763</td><td class='num'>-288</td></tr><tr><td>Net worth ratio, month 12</td><td class='num'>11.36%</td><td class='num'>10.41%</td><td class='num'>-0.95 pts</td></tr><tr><td>Net worth ratio, month 60</td><td class='num'>14.37%</td><td class='num'>14.45%</td><td class='num'>+0.07 pts</td></tr><tr><td>NEV ratio, own assumptions, base</td><td class='num'>21.25%</td><td class='num'>19.43%</td><td class='num'>-1.82 pts</td></tr><tr><td>NEV ratio, own assumptions, +300bp</td><td class='num'>17.26%</td><td class='num'>16.39%</td><td class='num'>-0.88 pts</td></tr><tr><td>Supervisory NEV ratio after +300bp</td><td class='num'>4.68%</td><td class='num'>4.94%</td><td class='num'>+0.26 pts</td></tr><tr><td>Supervisory NEV change at +300bp</td><td class='num'>-53.22%</td><td class='num'>-45.39%</td><td class='num'>+7.83 pts</td></tr><tr><td>Supervisory rating (ratio / change)</td><td class='num'>Moderate / Moderate</td><td class='num'>Moderate / Moderate</td><td class='num'></td></tr><tr><td>Lowest available liquidity in the stress year</td><td class='num'>110,085</td><td class='num'>110,040</td><td class='num'>-46</td></tr><tr><td>Peak overnight borrowing, base plan</td><td class='num'>0</td><td class='num'>0</td><td class='num'>+0</td></tr></tbody></table></div><h2>Policy limits</h2><div class='wrap'><table><thead><tr><th>Measure</th><th class='num'>Base</th><th class='num'>What-if</th><th class='num'>Change</th></tr></thead><tbody><tr><td>Year-one NII decline, worst of +/-300bp</td><td class='num'>8.1% <span class='chip good'><i aria-hidden='true'>&#10003;</i>Within</span></td><td class='num'>15.3% <span class='chip good'><i aria-hidden='true'>&#10003;</i>Within</span></td><td class='num'>+7.2 pts</td></tr><tr><td>Year-one NII decline, worst of +/-200bp</td><td class='num'>4.8% <span class='chip good'><i aria-hidden='true'>&#10003;</i>Within</span></td><td class='num'>9.6% <span class='chip good'><i aria-hidden='true'>&#10003;</i>Within</span></td><td class='num'>+4.8 pts</td></tr><tr><td>NEV decline, own assumptions, worst of +/-300bp</td><td class='num'>25.4% <span class='chip good'><i aria-hidden='true'>&#10003;</i>Within</span></td><td class='num'>22.0% <span class='chip good'><i aria-hidden='true'>&#10003;</i>Within</span></td><td class='num'>-3.4 pts</td></tr><tr><td>NEV ratio, own assumptions, after the worst +/-300bp</td><td class='num'>17.3% <span class='chip good'><i aria-hidden='true'>&#10003;</i>Within</span></td><td class='num'>16.4% <span class='chip good'><i aria-hidden='true'>&#10003;</i>Within</span></td><td class='num'>-0.9 pts</td></tr><tr><td>Net worth ratio, lowest month of the base plan</td><td class='num'>10.8% <span class='chip good'><i aria-hidden='true'>&#10003;</i>Within</span></td><td class='num'>10.0% <span class='chip good'><i aria-hidden='true'>&#10003;</i>Within</span></td><td class='num'>-0.9 pts</td></tr><tr><td>Cash and liquid investments to shares</td><td class='num'>28.1% <span class='chip good'><i aria-hidden='true'>&#10003;</i>Within</span></td><td class='num'>38.4% <span class='chip good'><i aria-hidden='true'>&#10003;</i>Within</span></td><td class='num'>+10.4 pts</td></tr><tr><td>Loans to shares</td><td class='num'>84.0% <span class='chip good'><i aria-hidden='true'>&#10003;</i>Within</span></td><td class='num'>84.0% <span class='chip good'><i aria-hidden='true'>&#10003;</i>Within</span></td><td class='num'>+0.0 pts</td></tr><tr><td>Borrowings to assets</td><td class='num'>2.5% <span class='chip good'><i aria-hidden='true'>&#10003;</i>Within</span></td><td class='num'>10.5% <span class='chip good'><i aria-hidden='true'>&#10003;</i>Within</span></td><td class='num'>+8.0 pts</td></tr><tr><td>Months of liquidity under the stress</td><td class='num'>12+ months <span class='chip good'><i aria-hidden='true'>&#10003;</i>Within</span></td><td class='num'>12+ months <span class='chip good'><i aria-hidden='true'>&#10003;</i>Within</span></td><td class='num'></td></tr><tr><td>Net worth to risk-weighted assets</td><td class='num'>18.9% <span class='chip good'><i aria-hidden='true'>&#10003;</i>Within</span></td><td class='num'>18.9% <span class='chip good'><i aria-hidden='true'>&#10003;</i>Within</span></td><td class='num'>+0.0 pts</td></tr><tr><td>Uninsured shares, estimated</td><td class='num'>not measured here <span class='chip good'><i aria-hidden='true'>&#10003;</i>Within</span></td><td class='num'>not measured here <span class='chip good'><i aria-hidden='true'>&#10003;</i>Within</span></td><td class='num'></td></tr></tbody></table></div>
+<p class='muted'>The what-if's own full report is <a href='report.html'>report.html</a> in this folder.</p>
+</main></body></html>

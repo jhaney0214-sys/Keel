@@ -342,7 +342,10 @@ def _money(v):
 def findings(r):
     """The report's opening, in plain words: what an ALCO member needs from it."""
     out = []
-    parallel = [x for x in r["nii"] if x["shock_bp"] is not None and x["ramp"] == 0 and x["shock_bp"]]
+    # The plain parallel shocks are named "+300", "-100" and so on; a basis scenario
+    # ("+200, prime lags, shares lead") also has a shock and no ramp, but is not one.
+    parallel = [x for x in r["nii"] if x["shock_bp"] is not None and x["ramp"] == 0 and x["shock_bp"]
+                and x["scenario"][:1] in "+-" and x["scenario"][1:].isdigit()]
     worst = min(parallel, key=lambda x: x["y1_change"])
     out.append(("Earnings", "Year-one net interest income is %s. The worst parallel shock, %s, %s it %.1f%%%s." % (
         _money(r["nii_base"]["y1"]), worst["scenario"] + "bp", "lowers" if worst["y1_change"] < 0 else "raises",

@@ -51,6 +51,20 @@ class Limits(unittest.TestCase):
         self.assertTrue(by["nii_decline_300"].default)
         self.assertEqual(len(r["limits"]), len(model.LIMITS))
 
+    def test_the_earnings_finding_names_a_parallel_shock(self):
+        """A basis scenario has a shock and no ramp, and was once reported as 'the worst parallel
+        shock, +200, prime lags, shares leadbp'. One worse than every parallel shock must not be."""
+        from keel.curve import Scenario
+        positions, a, _, imported = load(SAMPLE)
+        a.scenarios.append(Scenario("-400, shares lag", -400, basis={"shares": 100}))
+        r = results.compute(positions, a, "t", imported)
+        rows = {x["scenario"]: x["y1_change"] for x in r["nii"]}
+        self.assertLess(rows["-400, shares lag"], min(rows[k] for k in ("+300", "-300")))
+        earnings = dict(results.findings(r))["Earnings"]
+        self.assertNotIn("shares lag", earnings)
+        worst = min(("+100", "-100", "+200", "-200", "+300", "-300"), key=rows.get)
+        self.assertIn("shock, %sbp," % worst, earnings)
+
     def test_an_unknown_limit_is_refused(self):
         raw = sample_raw()
         raw["limits"] = {"loan_to_share": 90}

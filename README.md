@@ -145,6 +145,32 @@ The generated three are written as a core system exports them, calibrated to
 NCUA's Quarterly Credit Union Data Summary for 2026Q2. **Every figure is
 invented** from a fixed seed; none describes a real institution.
 
+## A demo in the browser, with nothing to install
+
+`docs/` is a static copy of Keel's output on the three generated credit
+unions: open `docs/index.html` and pick small, mid-size or large, then read
+each one's full report (NII and NEV by scenario, the repricing gap, the NCUA
+supervisory test and the rest), its two-page snapshot, two or three
+what-ifs beside the base, and the Excel and CSV downloads. A bar on every page
+switches between the three. Every figure is invented; the build refuses any
+folder or page that does not say it is synthetic.
+
+The pages are pre-computed rather than run in the browser: the report
+already writes self-contained HTML (no scripts, fonts or files from anywhere
+else), and a full report takes 8 to 15 seconds natively across several
+processes, which in-browser Python (Pyodide, a download of several megabytes) would
+run single-threaded and several times slower.
+
+```bash
+python tools/build_demo.py    # regenerates the samples if missing, reruns all three, rewrites docs/ (a minute or two)
+```
+
+Rebuild after any change to the engine or the samples, and commit `docs/`
+with it. To host it free on GitHub Pages: the repository's Settings, Pages,
+"Deploy from a branch", branch `main`, folder `/docs`. `docs/.nojekyll` tells
+Pages to serve the files as they are. Any static host serving the folder
+works the same way.
+
 ## Inputs
 
 **Every input can be a CSV or an Excel workbook (.xlsx)**: the settings, the
@@ -508,7 +534,7 @@ own-assumption NEV beside it, because the two can disagree sharply: on
 ## Tests
 
 ```bash
-python -m unittest discover -s tests      # 208 tests
+python -m unittest discover -s tests      # 225 tests
 ```
 
 Most pin an answer known independently of Keel: a textbook mortgage payment,

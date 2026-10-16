@@ -1,4 +1,4 @@
 {
-  "name": "Sell half the agency MBS at book and hold the cash",
+  "name": "Sell half the agency MBS at market and hold the cash",
   "actions": [{"scale": {"product": "agency_mbs", "factor": 0.5}}]
 }
