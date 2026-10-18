@@ -760,4 +760,11 @@ fails, so the checks can't pass vacuously.
   narrow.
 - Securities earn their book yield on book value; premium and discount
   amortization is folded into the yield, not modelled separately.
-- Delinquent loans still accrue; there is no non-accrual treatment yet.
+- Non-accrual is read from core-system files only: a loan 90 or more days
+  delinquent (`days_delinquent` in `loans.csv`) pools apart at a zero rate,
+  so it earns nothing, while its principal still runs off on schedule and
+  charge-offs apply. A book given as `positions.csv` or built from a call
+  report has no non-accrual split. No loan moves into or out of non-accrual
+  during the projection, and a non-accrual loan's runoff is not slowed.
+  *(Corrected 2026-10-18: this line said there was no non-accrual treatment,
+  which stopped being true on 2026-09-27.)*
